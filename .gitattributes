@@ -1,0 +1,9 @@
+# Keep shell scripts LF even when checked out on Windows (they run on Linux CI / the TV).
+* text=auto
+*.sh text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.rs text eol=lf
+*.png binary
+*.jpg binary

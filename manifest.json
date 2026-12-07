@@ -1,0 +1,7 @@
+{
+  "id": "com.netfiles.native",
+  "version": "0.1.0",
+  "type": "native",
+  "title": "NetFiles Native",
+  "appDescription": "Native Rust/SDL2/OpenGL ES 2.0 network file manager for LG webOS (SMB, FTP, SFTP, WebDAV, S3, DLNA, cloud). Stage 1: build foundation and platform probe only."
+}

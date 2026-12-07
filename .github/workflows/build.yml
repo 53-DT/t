@@ -1,0 +1,165 @@
+name: build-webos-ipk
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  # Pinned tool versions. If a pin does not exist (these could not be checked offline when
+  # the file was written), change it here; nothing else references the numbers.
+  ZIGLANG_VERSION: "0.13.0"
+  CARGO_ZIGBUILD_VERSION: "0.19.8"
+  ARES_CLI_VERSION: "3.2.6"
+  # Highest glibc the binary may require (older than anything a webOS 4 TV ships).
+  GLIBC_BASELINE: "2.17"
+
+jobs:
+  host-checks:
+    name: Host tests and static checks
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the pinned Rust toolchain
+        run: |
+          CH="$(sed -n 's/^channel *= *"\(.*\)"/\1/p' rust-toolchain.toml)"
+          rustup toolchain install "$CH" --profile minimal -c rustfmt -c clippy
+          rustup default "$CH"
+          rustc --version
+          cargo --version
+
+      - name: Unit tests (host)
+        run: cargo test --locked
+
+      - name: rustfmt (advisory)
+        continue-on-error: true
+        run: cargo fmt --all -- --check
+
+      - name: clippy (advisory)
+        continue-on-error: true
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Language packs match en.json
+        run: node tools/check-lang-json.js
+
+      - name: Repository static checks
+        run: bash scripts/check-repo.sh
+
+  build-ipk:
+    name: Build IPK (${{ matrix.variant }})
+    needs: host-checks
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Which one runs on the TV depends on its float ABI; scripts/probe-tv.sh tells.
+          # Soft-float userland has /lib/ld-linux.so.3, hard-float has /lib/ld-linux-armhf.so.3.
+          - variant: softfp
+            rust_target: armv7-unknown-linux-gnueabi
+            qemu_pkg: libc6-armel-cross
+            qemu_sysroot: /usr/arm-linux-gnueabi
+          - variant: hardfp
+            rust_target: armv7-unknown-linux-gnueabihf
+            qemu_pkg: libc6-armhf-cross
+            qemu_sysroot: /usr/arm-linux-gnueabihf
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the pinned Rust toolchain
+        run: |
+          CH="$(sed -n 's/^channel *= *"\(.*\)"/\1/p' rust-toolchain.toml)"
+          rustup toolchain install "$CH" --profile minimal -t "${{ matrix.rust_target }}"
+          rustup default "$CH"
+          rustc --version
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install zig and cargo-zigbuild
+        run: |
+          python -m pip install "ziglang==${ZIGLANG_VERSION}" "cargo-zigbuild==${CARGO_ZIGBUILD_VERSION}"
+          python -m ziglang version
+          cargo zigbuild --version
+
+      - name: Cross-compile for ${{ matrix.rust_target }} (glibc ${{ env.GLIBC_BASELINE }} baseline)
+        run: |
+          cargo zigbuild --release --locked --target "${{ matrix.rust_target }}.${GLIBC_BASELINE}"
+          BIN="target/${{ matrix.rust_target }}/release/netfiles-native"
+          ls -l "$BIN"
+          file "$BIN"
+          readelf -h "$BIN" | grep -E 'Class|Machine|Flags'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install LG ares-package (webOS CLI)
+        run: |
+          npm install -g "@webos-tools/cli@${ARES_CLI_VERSION}"
+          ares-package --version
+
+      - name: Stage the app directory
+        run: bash scripts/stage-app.sh "target/${{ matrix.rust_target }}/release/netfiles-native" dist/stage
+
+      - name: Package the IPK
+        run: bash scripts/package-ipk.sh dist/stage/com.netfiles.native dist/ipk "${{ matrix.variant }}"
+
+      - name: Verify the IPK (ARM ELF32, executable, glibc baseline)
+        run: |
+          for f in dist/ipk/*.ipk; do
+            GLIBC_MAX="${GLIBC_BASELINE}" bash scripts/verify-ipk.sh "$f"
+          done
+
+      - name: Smoke test under qemu-user (advisory)
+        continue-on-error: true
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-user "${{ matrix.qemu_pkg }}"
+          BIN="target/${{ matrix.rust_target }}/release/netfiles-native"
+          qemu-arm -L "${{ matrix.qemu_sysroot }}" "$BIN" --version
+          NETFILES_PROBE_OUT="$PWD/dist/probe-under-qemu-${{ matrix.variant }}.txt" \
+            qemu-arm -L "${{ matrix.qemu_sysroot }}" "$BIN" --probe > /dev/null
+          head -40 "dist/probe-under-qemu-${{ matrix.variant }}.txt"
+
+      - name: Job summary
+        if: always()
+        run: |
+          {
+            echo "### NetFiles Native ${{ matrix.variant }}"
+            echo "- packager used: $(cat dist/ipk/PACKAGER_USED.txt 2>/dev/null || echo n/a)"
+            ls -l dist/ipk 2>/dev/null | sed 's/^/    /'
+            echo "- This IPK was built and statically verified only. It has NOT been run on a TV."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload IPK
+        uses: actions/upload-artifact@v4
+        with:
+          name: netfiles-native-ipk-${{ matrix.variant }}
+          path: |
+            dist/ipk/*.ipk
+            dist/ipk/PACKAGER_USED.txt
+          if-no-files-found: error
+
+      - name: Upload raw binary and qemu probe output
+        uses: actions/upload-artifact@v4
+        with:
+          name: netfiles-native-binary-${{ matrix.variant }}
+          path: |
+            target/${{ matrix.rust_target }}/release/netfiles-native
+            dist/probe-under-qemu-${{ matrix.variant }}.txt
+          if-no-files-found: warn

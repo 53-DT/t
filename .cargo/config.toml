@@ -1,0 +1,18 @@
+# No [build] target on purpose: host `cargo test` must keep working.
+#
+# CI cross-compiles with cargo-zigbuild so the binary links against a glibc 2.17
+# baseline (older than anything on the TV) instead of the runner's glibc:
+#   cargo zigbuild --release --locked --target armv7-unknown-linux-gnueabi.2.17
+#   cargo zigbuild --release --locked --target armv7-unknown-linux-gnueabihf.2.17
+#
+# If you have LG's / webosbrew's native toolchain instead, comment in one of these
+# and build with plain `cargo build --release --target ...`:
+#
+# [target.armv7-unknown-linux-gnueabi]
+# linker = "arm-webos-linux-gnueabi-gcc"
+#
+# [target.armv7-unknown-linux-gnueabihf]
+# linker = "arm-webos-linux-gnueabihf-gcc"
+
+[term]
+color = "auto"

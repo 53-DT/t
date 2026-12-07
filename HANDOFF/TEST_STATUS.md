@@ -1,0 +1,30 @@
+# Test status - Stage 01
+
+Environment of the author: Linux x86-64 sandbox, Node v22.23.5, Python 3 + PyYAML, GNU binutils (`ar`, `readelf`),
+**no `rustc`/`cargo`, no network, no ARM toolchain, no TV, no GitHub access.**
+
+## Actually run, with results
+| # | Test | Result |
+|---|---|---|
+| 1 | `node tools/export-resources.js` | 18 languages, 48 icons, 4 file kinds exported |
+| 2 | Icon count vs original `icons.js` (regex count of `P = {...}` entries) | 48 = 48 |
+| 3 | `node tools/check-lang-json.js` (same rules as the original checker) on `assets/lang/*.json` | ok: 17 languages vs `en` (238 top-level keys) |
+| 4 | Original `node tools/check-lang.js` on the original packs | ok (confirms the baseline) |
+| 5 | Original `node test/unit.js` under Node 22 | "unit tests passed" |
+| 6 | Original `test/dts-stream.js`, `test/mkv-subs.js` | **not runnable**: they require media files that are not in the ZIP (TypeError on missing argument) |
+| 7 | `bash scripts/check-repo.sh` | **98 checks ok, 0 failed**: required files, JSON validity, workflow YAML parses, workflow-referenced scripts exist, shell syntax, version/app-id consistency, no local paths, balanced delimiters in `src/*.rs`, language packs |
+| 8 | `scripts/stage-app.sh` + `package-ipk.sh` (PACKAGER=manual) + `verify-ipk.sh` with a **synthetic 52-byte ARM ELF** | IPK created; ar members, control file, appinfo, executable bit, ELF32/ARM checks passed. (Float-ABI, interpreter and glibc lines are empty because the file is not a real binary.) |
+| 9 | Negative test: x86-64 `/bin/ls` packaged and verified | rejected with "binary is not ELF32" |
+| 10 | glibc/interpreter/NEEDED parsing pipelines of `verify-ipk.sh` on a real dynamic x86 binary | parsed correctly (highest GLIBC 2.38; `sort -V` comparison correct) |
+| 11 | `sh scripts/probe-tv.sh` on the sandbox | runs to completion, exit 0, all 13 sections (output is for the sandbox, not a TV) |
+
+## NOT run (do not assume these work)
+* `cargo build`, `cargo test`, `cargo clippy`, `cargo fmt`: **no Rust compiler was available**. The four Rust files were
+  reviewed by hand (one macro bug and a name clash with `std::line!` were found and fixed in review), not compiled.
+* Cross-compilation to ARMv7 (either ABI), zig/cargo-zigbuild, `ares-package`, a real IPK, qemu smoke test.
+* The GitHub Actions workflow (YAML syntax checked only; logic and tool pins unverified).
+* Anything on a physical TV (installation, launch, ABI, libraries, probe output).
+
+## Host unit tests that CI will run (written, never executed)
+`dl`: loads libc, missing lib error, NUL in name. `elf`: ARM hard/soft/none float flags, x86-64, garbage input.
+`probe`: cpuinfo summary, directory matching, writability check, report sections, report file override.

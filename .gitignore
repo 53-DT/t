@@ -1,0 +1,8 @@
+/target/
+/dist/
+*.ipk
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+*.swp
