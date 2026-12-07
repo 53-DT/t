@@ -94,7 +94,7 @@ jobs:
         run: |
           python -m pip install "ziglang==${ZIGLANG_VERSION}" "cargo-zigbuild==${CARGO_ZIGBUILD_VERSION}"
           python -m ziglang version
-          cargo zigbuild --version
+          cargo zigbuild --help > /dev/null
 
       - name: Cross-compile for ${{ matrix.rust_target }} (glibc ${{ env.GLIBC_BASELINE }} baseline)
         run: |
