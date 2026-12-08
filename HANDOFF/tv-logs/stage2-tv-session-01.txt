@@ -1,0 +1,999 @@
+root@LGwebOSTV:~# LOG="/media/developer/netfiles-stage2.log"
+root@LGwebOSTV:~# 
+root@LGwebOSTV:~# echo "===== STAGE 2 LOG ====="
+===== STAGE 2 LOG =====
+root@LGwebOSTV:~# ls -l "$LOG"
+-rw-r--r--    1 6444     5000         15072 Dec  8 09:46 /media/developer/netfiles-stage2.log
+root@LGwebOSTV:~# cat "$LOG"
+[    0.000] NetFiles Native 0.2.0 starting (Stage 2 UI)
+[    0.000] log file: Some("/media/developer/netfiles-stage2.log")
+[    0.001] argv: ["/media/developer/apps/usr/palm/applications/com.netfiles.native/netfiles-native", "{\"@system_native_app\":true,\"nid\":\"com.netfiles.native\"}"]
+[    0.001] env SDL_VIDEODRIVER=Some("wayland")
+[    0.001] env XDG_RUNTIME_DIR=Some("/tmp/xdg")
+[    0.001] env WAYLAND_DISPLAY=None
+[    0.001] env EGL_PLATFORM=None
+[    0.001] env LD_LIBRARY_PATH=Some("/mnt/bsppart/bsp/lib:/mnt/bsppart/bsp/usr/lib:/mnt/license/usr/lib:/usr/lib:/media/developer/apps/usr/palm/applications/com.netfiles.native/lib")
+[    0.001] env HOME=Some("/media/developer/apps/usr/palm/applications/com.netfiles.native")
+[    0.002] SDL2 2.0.5 loaded; compiled-in video drivers: ["wayland"]
+[    0.134] SDL_Init(VIDEO) ok, driver in use: wayland
+[    0.134] trying window: fullscreen-desktop with alpha=8
+[    0.146]   window + GLES2 context created: fullscreen-desktop (alpha bits requested: 8)
+[    0.146] SDL_GL_SetSwapInterval(1) -> 0 (vsync)
+[    0.147] SysInfo { sdl_version: "2.0.5", sdl_video_driver: "wayland", compiled_drivers: "wayland", window_size: (1920, 1080), drawable_size: (1920, 1080), display_mode: "1920x1080 @ 0 Hz", gl_version: "OpenGL ES 3.2 v1.r11p0-01rel0.7a60bbceb2dace9718672453ac766fda", gl_renderer: "Mali-TDVX", gl_vendor: "ARM", glsl_version: "OpenGL ES GLSL ES 3.20", window_mode: "fullscreen-desktop (alpha bits requested: 8)", vsync: "on" }
+[    0.147] GL extensions: GL_ARM_rgba8 GL_ARM_mali_shader_binary GL_OES_depth24 GL_OES_depth_texture GL_OES_depth_texture_cube_map GL_OES_packed_depth_stencil GL_OES_rgb8_rgba8 GL_EXT_read_format_bgra GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_standard_derivatives GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_EGL_image_external_essl3 GL_OES_EGL_sync GL_OES_texture_npot GL_OES_vertex_half_float GL_OES_required_internalformat GL_OES_vertex_array_object GL_OES_mapbuffer GL_EXT_texture_format_BGRA8888 GL_EXT_texture_rg GL_EXT_texture_type_2_10_10_10_REV GL_OES_fbo_render_mipmap GL_OES_element_index_uint GL_EXT_shadow_samplers GL_OES_texture_compression_astc GL_KHR_texture_compression_astc_ldr GL_KHR_texture_compression_astc_hdr GL_KHR_texture_compression_astc_sliced_3d GL_EXT_texture_compression_astc_decode_mode GL_KHR_debug GL_EXT_occlusion_query_boolean GL_EXT_disjoint_timer_query GL_EXT_blend_minmax GL_EXT_discard_framebuffer GL_OES_get_program_binary GL_OES_texture_3D GL_EXT_texture_storage GL_EXT_multisampled_render_to_texture GL_OES_surfaceless_context GL_OES_texture_stencil8 GL_EXT_shader_pixel_local_storage GL_ARM_shader_framebuffer_fetch GL_ARM_shader_framebuffer_fetch_depth_stencil GL_ARM_mali_program_binary GL_EXT_sRGB GL_EXT_sRGB_write_control GL_EXT_texture_sRGB_decode GL_EXT_texture_sRGB_R8 GL_EXT_texture_sRGB_RG8 GL_KHR_blend_equation_advanced GL_KHR_blend_equation_advanced_coherent GL_OES_texture_storage_multisample_2d_array GL_OES_shader_image_atomic GL_EXT_robustness GL_EXT_draw_buffers_indexed GL_OES_draw_buffers_indexed GL_EXT_texture_border_clamp GL_OES_texture_border_clamp GL_EXT_texture_cube_map_array GL_OES_texture_cube_map_array GL_OES_sample_variables GL_OES_sample_shading GL_OES_shader_multisample_interpolation GL_EXT_shader_io_blocks GL_OES_shader_io_blocks GL_EXT_tessellation_shader GL_OES_tessellation_shader GL_EXT_primitive_bounding_box GL_OES_primitive_bounding_box GL_EXT_geometry_shader GL_OES_geometry_shader GL_ANDROID_extension_pack_es31a GL_EXT_gpu_shader5 GL_OES_gpu_shader5 GL_EXT_texture_buffer GL_OES_texture_buffer GL_EXT_copy_image GL_OES_copy_image GL_EXT_shader_non_constant_global_initializers GL_EXT_color_buffer_half_float GL_EXT_color_buffer_float GL_EXT_YUV_target GL_OVR_multiview GL_OVR_multiview2 GL_OVR_multiview_multisampled_render_to_texture GL_KHR_robustness GL_KHR_robust_buffer_access_behavior GL_EXT_draw_elements_base_vertex GL_OES_draw_elements_base_vertex GL_EXT_buffer_storage 
+[    0.221] entering render loop
+[    0.221] WINDOW SIZE_CHANGED 1920 1080
+[    0.221] WINDOW SHOWN 0 0
+[    0.221] drawable size 1920x1080
+[    0.564] WINDOW FOCUS_GAINED 0 0
+[    2.765] KEY down sc=1 sym=0x52 name='R' mod=0x52 -> Down
+[    2.932] KEY up sc=0 sym=0x52 name='R' mod=0x52 -> Down
+[    3.965] KEY down sc=1 sym=0x51 name='Q' mod=0x51 -> Up
+[    4.116] KEY up sc=0 sym=0x51 name='Q' mod=0x51 -> Up
+[    5.032] KEY down sc=1 sym=0x51 name='Q' mod=0x51 -> Up
+[    5.182] KEY up sc=0 sym=0x51 name='Q' mod=0x51 -> Up
+[    5.615] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Right
+[    5.765] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Right
+[    6.766] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[    6.965] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[    9.715] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[    9.865] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   10.032] alive: frame 586 fps 60.0
+[   10.682] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Right
+[   10.832] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Right
+[   11.415] KEY down sc=1 sym=0x51 name='Q' mod=0x51 -> Up
+[   11.565] KEY up sc=0 sym=0x51 name='Q' mod=0x51 -> Up
+[   12.282] KEY down sc=1 sym=0x52 name='R' mod=0x52 -> Down
+[   12.432] KEY up sc=0 sym=0x52 name='R' mod=0x52 -> Down
+[   13.199] KEY down sc=1 sym=0x51 name='Q' mod=0x51 -> Up
+[   13.365] KEY up sc=0 sym=0x51 name='Q' mod=0x51 -> Up
+[   14.065] KEY down sc=1 sym=0x52 name='R' mod=0x52 -> Down
+[   14.265] KEY up sc=0 sym=0x52 name='R' mod=0x52 -> Down
+[   14.632] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Right
+[   14.782] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Right
+[   15.149] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   15.265] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   16.265] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Right
+[   16.432] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Right
+[   17.549] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   17.765] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   18.115] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   18.266] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   18.701] KEY down sc=1 sym=0x28 name='(' mod=0xd -> (unmapped)
+[   18.915] KEY up sc=0 sym=0x28 name='(' mod=0xd -> (unmapped)
+[   19.765] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Right
+[   19.915] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Right
+[   20.049] alive: frame 1187 fps 59.9
+[   20.432] KEY down sc=1 sym=0x28 name='(' mod=0xd -> (unmapped)
+[   20.583] KEY up sc=0 sym=0x28 name='(' mod=0xd -> (unmapped)
+[   21.315] KEY down sc=1 sym=0x28 name='(' mod=0xd -> (unmapped)
+[   21.532] KEY up sc=0 sym=0x28 name='(' mod=0xd -> (unmapped)
+[   21.915] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   22.082] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   22.515] KEY down sc=1 sym=0x28 name='(' mod=0xd -> (unmapped)
+[   22.666] KEY up sc=0 sym=0x28 name='(' mod=0xd -> (unmapped)
+[   23.116] KEY down sc=1 sym=0x1e4 name='Ǥ' mod=0x0 -> (unmapped)
+[   23.116] WINDOW ENTER 0 0
+[   23.116] MOUSE wheel 0,1
+[   23.782] MOUSE wheel 0,-1
+[   23.815] MOUSE wheel 0,-1
+[   24.698] MOUSE wheel 0,1
+[   25.832] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Right
+[   25.982] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Right
+[   26.382] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   26.482] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   26.849] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   26.965] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   27.232] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Right
+[   27.399] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Right
+[   28.071] WINDOW SIZE_CHANGED 1920 1080
+[   28.071] WINDOW MINIMIZED 0 0
+[   28.071] KEY up sc=6225920 sym=0x1e4 name='Ǥ' mod=0x0 -> (unmapped)
+[   28.071] WINDOW FOCUS_LOST 0 0
+[   28.071] WINDOW LEAVE 0 0
+[   30.049] alive: frame 1769 fps 40.0
+[   31.223] WINDOW SIZE_CHANGED 1920 1080
+[   31.223] WINDOW RESTORED 0 0
+[   31.716] WINDOW FOCUS_GAINED 0 0
+[   35.482] KEY down sc=1 sym=0x51 name='Q' mod=0x51 -> Up
+[   35.632] KEY up sc=0 sym=0x51 name='Q' mod=0x51 -> Up
+[   35.966] KEY down sc=1 sym=0x51 name='Q' mod=0x51 -> Up
+[   36.115] KEY up sc=0 sym=0x51 name='Q' mod=0x51 -> Up
+[   36.432] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Right
+[   36.549] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Right
+[   36.948] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   37.098] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   37.366] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   37.515] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   37.966] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Right
+[   38.115] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Right
+[   38.232] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Right
+[   38.399] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Right
+[   38.965] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   39.115] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   39.133] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   39.299] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   39.332] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   39.432] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   39.715] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Right
+[   39.865] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Right
+[   40.032] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Right
+[   40.048] alive: frame 2367 fps 60.0
+[   40.182] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Right
+[   40.432] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   40.532] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   40.665] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   40.815] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   41.099] KEY down sc=1 sym=0x52 name='R' mod=0x52 -> Down
+[   41.215] KEY up sc=0 sym=0x52 name='R' mod=0x52 -> Down
+[   41.665] KEY down sc=1 sym=0x51 name='Q' mod=0x51 -> Up
+[   41.815] KEY up sc=0 sym=0x51 name='Q' mod=0x51 -> Up
+[   41.999] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   42.165] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   42.249] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   42.399] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   42.766] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   42.915] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   43.382] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Right
+[   43.532] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Right
+[   43.699] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Right
+[   43.865] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Right
+[   44.249] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   44.415] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   44.665] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   44.765] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   45.182] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Right
+[   45.349] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Right
+[   45.565] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Right
+[   45.732] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Right
+[   46.182] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   46.282] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   46.565] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   46.682] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   47.451] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Right
+[   47.665] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Right
+[   47.865] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Right
+[   48.066] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Right
+[   48.432] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   48.532] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   48.882] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[   49.049] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[   49.616] KEY down sc=1 sym=0x51 name='Q' mod=0x51 -> Up
+[   49.765] KEY up sc=0 sym=0x51 name='Q' mod=0x51 -> Up
+[   50.049] alive: frame 2967 fps 60.0
+[   50.115] KEY down sc=1 sym=0x52 name='R' mod=0x52 -> Down
+[   50.282] KEY up sc=0 sym=0x52 name='R' mod=0x52 -> Down
+[   50.582] KEY down sc=1 sym=0x52 name='R' mod=0x52 -> Down
+[   50.732] KEY up sc=0 sym=0x52 name='R' mod=0x52 -> Down
+[   51.065] KEY down sc=1 sym=0x28 name='(' mod=0xd -> (unmapped)
+[   51.232] KEY up sc=0 sym=0x28 name='(' mod=0xd -> (unmapped)
+[   55.815] KEY down sc=1 sym=0x1e4 name='Ǥ' mod=0x0 -> (unmapped)
+[   55.849] WINDOW ENTER 0 0
+[   60.065] alive: frame 3568 fps 60.1
+[   70.066] alive: frame 4168 fps 60.1
+[   80.082] alive: frame 4769 fps 60.0
+[   90.082] alive: frame 5369 fps 60.0
+[  100.082] alive: frame 5969 fps 60.0
+[  110.082] alive: frame 6567 fps 60.0
+[  120.100] alive: frame 7168 fps 60.0
+[  130.099] alive: frame 7768 fps 60.0
+[  140.099] alive: frame 8368 fps 60.0
+[  150.100] alive: frame 8968 fps 60.0
+[  160.099] alive: frame 9568 fps 60.0
+[  170.099] alive: frame 10168 fps 60.0
+[  180.116] alive: frame 10769 fps 60.0
+[  190.116] alive: frame 11369 fps 60.0
+[  200.116] alive: frame 11969 fps 60.1
+[  210.133] alive: frame 12570 fps 60.0
+[  220.133] alive: frame 13170 fps 59.9
+[  230.133] alive: frame 13770 fps 59.8
+[  240.132] alive: frame 14370 fps 60.0
+[  250.149] alive: frame 14971 fps 60.0
+[  260.166] alive: frame 15572 fps 60.0
+[  270.183] alive: frame 16173 fps 60.1
+[  280.199] alive: frame 16773 fps 60.0
+[  290.216] alive: frame 17374 fps 60.0
+[  300.233] alive: frame 17975 fps 60.0
+[  310.249] alive: frame 18576 fps 60.0
+[  320.266] alive: frame 19177 fps 60.0
+[  330.283] alive: frame 19778 fps 60.0
+[  340.283] alive: frame 20378 fps 60.0
+[  350.300] alive: frame 20979 fps 60.0
+[  360.300] alive: frame 21579 fps 60.0
+[  370.316] alive: frame 22180 fps 60.0
+[  380.333] alive: frame 22781 fps 60.0
+[  390.350] alive: frame 23382 fps 60.0
+[  400.350] alive: frame 23982 fps 60.0
+[  410.350] alive: frame 24582 fps 59.9
+[  410.717] KEY down sc=1 sym=0x52 name='R' mod=0x52 -> Down
+[  410.850] KEY up sc=0 sym=0x52 name='R' mod=0x52 -> Down
+[  411.233] KEY down sc=1 sym=0x52 name='R' mod=0x52 -> Down
+[  411.383] KEY up sc=0 sym=0x52 name='R' mod=0x52 -> Down
+[  412.050] KEY down sc=1 sym=0x51 name='Q' mod=0x51 -> Up
+[  412.200] KEY up sc=0 sym=0x51 name='Q' mod=0x51 -> Up
+[  412.700] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Right
+[  412.800] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Right
+[  413.217] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Left
+[  413.383] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Left
+[  413.783] KEY down sc=1 sym=0x51 name='Q' mod=0x51 -> Up
+[  413.884] KEY up sc=0 sym=0x51 name='Q' mod=0x51 -> Up
+[  414.217] KEY down sc=1 sym=0x51 name='Q' mod=0x51 -> Up
+[  414.317] KEY up sc=0 sym=0x51 name='Q' mod=0x51 -> Up
+[  420.366] alive: frame 25183 fps 60.0
+[  430.383] alive: frame 25784 fps 60.0
+[  440.400] alive: frame 26385 fps 60.0
+[  450.417] alive: frame 26986 fps 60.0
+[  460.434] alive: frame 27587 fps 60.0
+[  470.434] alive: frame 28187 fps 59.9
+[  480.450] alive: frame 28788 fps 60.0
+[  490.450] alive: frame 29388 fps 59.9
+[  500.467] alive: frame 29989 fps 60.0
+[  510.484] alive: frame 30590 fps 60.0
+[  520.500] alive: frame 31191 fps 60.0
+
+
+root@LGwebOSTV:~# LOG="/media/developer/netfiles-probe.txt"
+root@LGwebOSTV:~# 
+root@LGwebOSTV:~# echo "===== STAGE 1 PROBE REPORT ====="
+===== STAGE 1 PROBE REPORT =====
+root@LGwebOSTV:~# ls -l "$LOG"
+-rwxrwxrwx    1 6444     5000         22792 Dec  7 21:56 /media/developer/netfiles-probe.txt
+root@LGwebOSTV:~# cat "$LOG"
+NetFiles Native platform probe (stage 1)
+version 0.1.0
+
+== this binary ==
+compiled for: arch=arm os=linux endian=little pointer_width=32
+current_exe: /media/developer/apps/usr/palm/applications/com.netfiles.native/netfiles-native
+current_dir: /media/developer/apps/usr/palm/applications/com.netfiles.native
+glibc (runtime): 2.24
+
+== environment ==
+HOME=/media/developer/apps/usr/palm/applications/com.netfiles.native
+PATH=/mnt/bsppart/bsp/usr/bin:/usr/sbin:/usr/bin:/sbin:/bin
+PWD=/
+LD_LIBRARY_PATH=/mnt/bsppart/bsp/lib:/mnt/bsppart/bsp/usr/lib:/mnt/license/usr/lib:/usr/lib:/media/developer/apps/usr/palm/applications/com.netfiles.native/lib
+XDG_RUNTIME_DIR=/tmp/xdg
+WAYLAND_DISPLAY (unset)
+SDL_VIDEODRIVER=wayland
+SDL_AUDIODRIVER (unset)
+EGL_PLATFORM (unset)
+QT_QPA_PLATFORM=wayland
+APP_ID (unset)
+WEBOS_APP_ID (unset)
+
+== cpu ==
+model name: ARMv7 Processor rev 0 (v7l)
+Features: half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt vfpd32 lpae evtstrm aes pmull sha1 sha2 crc32
+CPU implementer: 0x41
+CPU architecture: 7
+CPU part: 0xd05
+Hardware: rtd287o
+Revision: 0000
+logical CPUs: 4
+MemTotal:         987348 kB
+MemFree:           53052 kB
+
+== ELF headers of system files (ABI evidence) ==
+/bin/busybox -> ELF32 LE ARM e_type=2 e_flags=0x05000200 EABI5 soft-float (EF_ARM_ABI_FLOAT_SOFT)
+/bin/sh -> ELF32 LE ARM e_type=2 e_flags=0x05000200 EABI5 soft-float (EF_ARM_ABI_FLOAT_SOFT)
+/lib/libc.so.6 -> ELF32 LE ARM e_type=3 e_flags=0x05000200 EABI5 soft-float (EF_ARM_ABI_FLOAT_SOFT)
+/usr/lib/libc.so.6 (absent or unreadable)
+/lib/ld-linux.so.3 -> ELF32 LE ARM e_type=3 e_flags=0x05000200 EABI5 soft-float (EF_ARM_ABI_FLOAT_SOFT)
+/lib/ld-linux-armhf.so.3 (absent or unreadable)
+/usr/sbin/luna-send (absent or unreadable)
+/proc/self/exe -> ELF32 LE ARM e_type=3 e_flags=0x05000200 EABI5 soft-float (EF_ARM_ABI_FLOAT_SOFT)
+
+== system text files ==
+--- /etc/os-release (absent or unreadable) ---
+--- /etc/starfish-release (absent or unreadable) ---
+--- /etc/lsb-release (absent or unreadable) ---
+--- /var/run/nyx/os_info.json ---
+{
+    "core_os_kernel_version": "4.4.84-p.649.grampians.k5lp.1",
+    "core_os_name": "Rockhopper",
+    "core_os_release": "4.10.2-29",
+    "core_os_release_codename": "goldilocks2-grampians",
+    "encryption_key_type": "prodkey",
+    "webos_api_version": "4.1.0",
+    "webos_build_datetime": "20250702083607",
+    "webos_build_id": "29",
+    "webos_imagename": "starfish-dvb-secured",
+    "webos_manufacturing_version": "05.40.97",
+    "webos_name": "webOS TV Lite",
+    "webos_prerelease": "",
+    "webos_release": "4.10.2",
+    "webos_release_codename": "goldilocks2-grampians"
+}
+--- /var/run/nyx/device_info.json ---
+{
+    "board_type": "K5LP_DVB",
+    "device_name": "k5lp",
+    "hardware_id": "HE_DTV_W19P_AFADABAA",
+    "hardware_revision": "BOARD_DV_1ST",
+    "keyboard_type": "virtual",
+    "modem_present": "N",
+    "nduid": "c11e65b3bde6f96a35323886a9b3997b71570527",
+    "product_id": "43UM7600PTA",
+    "ram_size": "1.5 GB",
+    "serial_number": "909PLVC142575",
+    "storage_size": "4 GB",
+    "wifi_addr": "04:A2:22:81:A0:6E",
+    "wired_addr": "20:17:42:C9:8A:BC"
+}
+--- /proc/version ---
+Linux version 4.4.84-p.649.grampians.k5lp.1 (gatekeeper.tvsw@swfarm-oeci-r67-1404) (gcc version 6.4.0 (GCC) ) #1 SMP PREEMPT Wed Jul 2 19:04:22 KST 2025
+
+== native libraries (dlopen + symbol check) ==
+[ok]   SDL2               loaded as libSDL2-2.0.so.0
+         symbol SDL_GetVersion                 yes
+         symbol SDL_Init                       yes
+         symbol SDL_CreateWindow               yes
+         symbol SDL_GL_SetAttribute            yes
+         symbol SDL_GL_CreateContext           yes
+         symbol SDL_GL_GetProcAddress          yes
+         symbol SDL_GL_SwapWindow              yes
+         symbol SDL_PollEvent                  yes
+         symbol SDL_GetCurrentVideoDriver      yes
+         SDL_GetVersion -> 2.0.5
+[ok]   EGL                loaded as libEGL.so.1
+         symbol eglGetDisplay                  yes
+         symbol eglInitialize                  yes
+         symbol eglChooseConfig                yes
+         symbol eglGetProcAddress              yes
+[ok]   GLESv2             loaded as libGLESv2.so.2
+         symbol glCreateShader                 yes
+         symbol glDrawArrays                   yes
+         symbol glTexImage2D                   yes
+         symbol glGetString                    yes
+[ok]   wayland-client     loaded as libwayland-client.so.0
+         symbol wl_display_connect             yes
+[ok]   wayland-egl        loaded as libwayland-egl.so.1
+         symbol wl_egl_window_create           yes
+[ok]   luna-service2      loaded as libluna-service2.so.3
+         symbol LSRegister                     yes
+         symbol LSCall                         yes
+         symbol LSCallOneReply                 yes
+         symbol LSGmainAttach                  yes
+         symbol LSMessageGetPayload            yes
+[ok]   glib-2.0           loaded as libglib-2.0.so.0
+         symbol g_main_loop_new                yes
+         symbol g_main_loop_run                yes
+         symbol g_main_context_default         yes
+[ok]   NDL_directmedia    loaded as libNDL_directmedia.so.1
+         symbol NDL_DirectMediaInit            yes
+         symbol NDL_DirectMediaLoad            NO
+         symbol NDL_DirectMediaQuit            yes
+         symbol NDL_DirectVideoPlay            yes
+         symbol NDL_DirectAudioPlay            yes
+[ok]   gstreamer          loaded as libgstreamer-1.0.so.0
+         symbol gst_init                       yes
+         symbol gst_element_factory_make       yes
+[ok]   freetype           loaded as libfreetype.so.6
+         symbol FT_Init_FreeType               yes
+[ok]   openssl-libssl     loaded as libssl.so.1.0.0
+         symbol SSL_new                        yes
+[ok]   openssl-libcrypto  loaded as libcrypto.so.1.0.0
+         symbol EVP_EncryptInit_ex             yes
+[ok]   zlib               loaded as libz.so.1
+         symbol inflate                        yes
+[ok]   alsa               loaded as libasound.so.2
+         symbol snd_pcm_open                   yes
+[ok]   pulseaudio         loaded as libpulse.so.0
+         symbol pa_context_new                 yes
+[ok]   libstdc++          loaded as libstdc++.so.6
+[ok]   libgcc_s           loaded as libgcc_s.so.1
+
+== library files of interest ==
+/lib: (no matches or not readable)
+/usr/lib:
+    gstreamer-1.0
+    libBMISensorBundle.so
+    libDISensorBundle.so
+    libEGL.so
+    libEGL.so.1
+    libEGL.so.1.5
+    libEGLfk.so
+    libEGLfk.so.2
+    libEGLfk.so.2.4.0
+    libESMediatorRich.so
+    libExternalMediaPlayer.so
+    libExternalMediaPlayer.so.1
+    libExternalMediaPlayer.so.1.0.0
+    libGLESv1_CM.so
+    libGLESv1_CM.so.1
+    libGLESv1_CM.so.1.1
+    libGLESv2.so
+    libGLESv2.so.2
+    libGLESv2.so.2.0
+    libHueBundle.so
+    libMediaPlayerCapabilityAgent.so
+    libMediaPlayerCapabilityAgent.so.1
+    libMediaPlayerCapabilityAgent.so.1.0.0
+    libNDL.so.1
+    libNDL.so.1.0.0
+    libNDL_directmedia.so.1
+    libNDL_directmedia.so.1.0.0
+    libNDL_directmedia_impl.so.1
+    libNDL_directmedia_impl.so.1.0.0
+    libNDL_log.so.1
+    libNDL_log.so.1.0.0
+    libNDL_media.so.1
+    libNDL_media.so.1.0.0
+    libNDL_media_impl.so.1
+    libNDL_media_impl.so.1.0.0
+    libNDL_vt.so.1
+    libNDL_vt.so.1.0.0
+    libPocoCrypto.so.60
+    libPocoNetSSL.so.60
+    libQt5Multimedia.so.5
+    libQt5Multimedia.so.5.6
+    libQt5Multimedia.so.5.6.2
+    libQt5MultimediaQuick_p.so.5
+    libQt5MultimediaQuick_p.so.5.6
+    libQt5MultimediaQuick_p.so.5.6.2
+    libQt5WaylandClient.so.5
+    libQt5WaylandClient.so.5.4
+    libQt5WaylandClient.so.5.4.2
+    libSDL2-2.0.so.0
+    libSDL2-2.0.so.0.4.1
+    libSDL2_image-2.0.so.0
+    libSDL2_image-2.0.so.0.0.1
+    libSDL2_mixer-2.0.so.0
+    libSDL2_mixer-2.0.so.0.0.1
+    libSDL2_net-2.0.so.0
+    libSDL2_net-2.0.so.0.0.1
+    libSDL2_ttf-2.0.so.0
+    libSDL2_ttf-2.0.so.0.14.0
+    libairplay-media.so.1
+    libairplay-media.so.1.0.0
+    libcrypto.so.1.0.0
+    libdile_crypto.so.0
+    libdile_crypto.so.0.1.1
+    libdile_vdec_direct.so.1
+    libdile_vdec_direct.so.1.0.0
+    libdmcplus_lunabus.so.1
+    libdmcplus_lunabus.so.1.0.73
+    libdmrplus_lunabus.so.1
+    libdmrplus_lunabus.so.1.0.73
+    libdrmhandler.so
+    libdrmhandler.so.1
+    libdrmhandler.so.1.0.0
+    libfontconfig.so.1
+    libfontconfig.so.1.9.2
+    libfreetype.so.6
+    libfreetype.so.6.16.0
+    libgstadaptivedemux-1.0.so.0
+    libgstadaptivedemux-1.0.so.0.1401.0
+    libgstapp-1.0.so.0
+    libgstapp-1.0.so.0.1401.0
+    libgstaudio-1.0.so.0
+    libgstaudio-1.0.so.0.1401.0
+    libgstbadvideo-1.0.so.0
+    libgstbadvideo-1.0.so.0.1401.0
+    libgstbase-1.0.so.0
+    libgstbase-1.0.so.0.1401.0
+    libgstbasecamerabinsrc-1.0.so.0
+    libgstbasecamerabinsrc-1.0.so.0.1401.0
+    libgstbasedrm-1.0.so.0
+    libgstbasedrm-1.0.so.0.1401.0
+    libgstcheck-1.0.so.0
+    libgstcheck-1.0.so.0.1401.0
+    libgstcodecparsers-1.0.so.0
+    libgstcodecparsers-1.0.so.0.1401.0
+    libgstcontroller-1.0.so.0
+    libgstcontroller-1.0.so.0.1401.0
+    libgstcool-1.0.so.0
+    libgstcool-1.0.so.0.9.0
+    libgstdvrmpegts-1.0.so.0
+    libgstdvrmpegts-1.0.so.0.9.0
+    libgstfft-1.0.so.0
+    libgstfft-1.0.so.0.1401.0
+    libgstisoff-1.0.so.0
+    libgstisoff-1.0.so.0.1401.0
+    libgstmpegts-1.0.so.0
+    libgstmpegts-1.0.so.0.1401.0
+    libgstmultiapp-1.0.so.0
+    libgstmultiapp-1.0.so.0.1401.0
+    libgstnet-1.0.so.0
+    libgstnet-1.0.so.0.1401.0
+    libgstpbutils-1.0.so.0
+    libgstpbutils-1.0.so.0.1401.0
+    libgstphotography-1.0.so.0
+    libgstphotography-1.0.so.0.1401.0
+    libgstreamer-1.0.so.0
+    libgstreamer-1.0.so.0.1401.0
+    libgstriff-1.0.so.0
+    libgstriff-1.0.so.0.1401.0
+    libgstrtkaudio-1.0.so.0
+    libgstrtkaudio-1.0.so.0.9.0
+    libgstrtkclock-1.0.so.0
+    libgstrtkclock-1.0.so.0.9.0
+    libgstrtkdvo-1.0.so.0
+    libgstrtkdvo-1.0.so.0.9.0
+    libgstrtksdec-1.0.so.0
+    libgstrtksdec-1.0.so.0.9.0
+    libgstrtkutils-1.0.so.0
+    libgstrtkutils-1.0.so.0.9.0
+    libgstrtp-1.0.so.0
+    libgstrtp-1.0.so.0.1401.0
+    libgstrtsp-1.0.so.0
+    libgstrtsp-1.0.so.0.1401.0
+    libgstsdp-1.0.so.0
+    libgstsdp-1.0.so.0.1401.0
+    libgstsubtitle-1.0.so.0
+    libgstsubtitle-1.0.so.0.1401.0
+    libgsttag-1.0.so.0
+    libgsttag-1.0.so.0.1401.0
+    libgsturidownloader-1.0.so.0
+    libgsturidownloader-1.0.so.0.1401.0
+    libgstvideo-1.0.so.0
+    libgstvideo-1.0.so.0.1401.0
+    libhal_acas.so
+    libhal_acas.so.1
+    libhal_acas.so.1.0.0
+    libhal_airplay.so
+    libhal_airplay.so.1
+    libhal_airplay.so.1.0.0
+    libhal_audio_direct.so
+    libhal_audio_direct.so.1
+    libhal_audio_direct.so.1.0.0
+    libhal_bcas.so
+    libhal_bcas.so.1
+    libhal_bcas.so.1.0.0
+    libhal_cec.so
+    libhal_cec.so.1
+    libhal_cec.so.1.0.0
+    libhal_ci.so
+    libhal_ci.so.1
+    libhal_ci.so.1.0.0
+    libhal_criu.so
+    libhal_criu.so.1
+    libhal_criu.so.1.0.0
+    libhal_crypto.so
+    libhal_crypto.so.1
+    libhal_crypto.so.1.0.0
+    libhal_delivery.so
+    libhal_delivery.so.1
+    libhal_delivery.so.1.0.0
+    libhal_demod.so
+    libhal_demod.so.1
+    libhal_demod.so.1.0.0
+    libhal_gpio.so
+    libhal_gpio.so.1
+    libhal_gpio.so.1.0.0
+    libhal_hdcp2.so
+    libhal_hdcp2.so.1
+    libhal_hdcp2.so.1.0.0
+    libhal_i2c.so
+    libhal_i2c.so.1
+    libhal_i2c.so.1.0.0
+    libhal_mmc.so
+    libhal_mmc.so.1
+    libhal_mmc.so.1.0.0
+    libhal_photo.so
+    libhal_photo.so.1
+    libhal_photo.so.1.0.0
+    libhal_pvr.so
+    libhal_pvr.so.1
+    libhal_pvr.so.1.0.0
+    libhal_pwm.so
+    libhal_pwm.so.1
+    libhal_pwm.so.1.0.0
+    libhal_rtd2872.so
+    libhal_rtd2872.so.1
+    libhal_rtd2872.so.1.0.0
+    libhal_sdec.so
+    libhal_sdec.so.1
+    libhal_sdec.so.1.0.0
+    libhal_spi.so
+    libhal_spi.so.1
+    libhal_spi.so.1.0.0
+    libhal_sstr.so
+    libhal_sstr.so.1
+    libhal_sstr.so.1.0.0
+    libhal_svp.so
+    libhal_svp.so.1
+    libhal_svp.so.1.0.0
+    libhal_sys.so
+    libhal_sys.so.1
+    libhal_sys.so.1.0.0
+    libhal_uart.so
+    libhal_uart.so.1
+    libhal_uart.so.1.0.0
+    libhal_ucom.so
+    libhal_ucom.so.1
+    libhal_ucom.so.1.0.0
+    libhal_usb.so
+    libhal_usb.so.1
+    libhal_usb.so.1.0.0
+    libhal_vbe.so
+    libhal_vbe.so.1
+    libhal_vbe.so.1.0.0
+    libhal_vdec.so
+    libhal_vdec.so.1
+    libhal_vdec.so.1.0.0
+    libhal_vdec_direct.so
+    libhal_vdec_direct.so.1
+    libhal_vdec_direct.so.1.0.0
+    libhal_venc.so
+    libhal_venc.so.1
+    libhal_venc.so.1.0.0
+    libhal_vfe.so
+    libhal_vfe.so.1
+    libhal_vfe.so.1.0.0
+    libhal_vpq.so
+    libhal_vpq.so.1
+    libhal_vpq.so.1.0.0
+    libhal_vsc.so
+    libhal_vsc.so.1
+    libhal_vsc.so.1.0.0
+    libhal_vt.so
+    libhal_vt.so.1
+    libhal_vt.so.1.0.0
+    libhalgal.so
+    libhalgal.so.1
+    libhalgal.so.1.0.0
+    libharfbuzz.so.0
+    libharfbuzz.so.0.10000.3
+    libinkahandler.so
+    libinkahandler.so.1
+    libinkahandler.so.1.0.0
+    libluna-prefs.so.3
+    libluna-prefs.so.3.0.0
+    libluna-service2++.so.3
+    libluna-service2++.so.3.21.2
+    libluna-service2.so.3
+    libluna-service2.so.3.21.2
+    libmedia-resource-calculator.so.1
+    libmojoluna.so.3
+    libmojoluna.so.3.2.0
+    libnyx.so.6
+    libnyx.so.7
+    libnyx.so.7.3.0
+    liboffline_compiler_api_gles.so
+    libomx_adec.so
+    libomx_vdec.so
+    libpbnjson_c.so.2
+    libpbnjson_c.so.2.15.0
+    libpbnjson_cpp.so.2
+    libpbnjson_cpp.so.2.15.0
+    libssl.so.1.0.0
+    libstarfish-subtitle-dvb.so.1
+    libstarfish-subtitle-dvb.so.1.0.0
+    libstarfish-subtitle-japan.so.1
+    libstarfish-subtitle-japan.so.1.0.0
+    libstarfish-subtitle-recorder.so.1
+    libstarfish-subtitle-recorder.so.1.0.0
+    libstarfish-subtitle-renderer.so.1
+    libstarfish-subtitle-renderer.so.1.0.0
+    libstarfish-subtitle-task.so.1
+    libstarfish-subtitle-task.so.1.0.0
+    libstarfish-subtitle.so.1
+    libstarfish-subtitle.so.1.0.0
+    libstarfish-teletext-dvb.so.1
+    libstarfish-teletext-dvb.so.1.0.0
+    libtinyxml.so.2.6.2
+    libumedia_api.so.1
+    libumedia_api.so.1.0.0
+    libumedia_api_c.so.1
+    libumedia_api_c.so.1.0.0
+    libwayland-client.so.0
+    libwayland-client.so.0.3.0
+    libwayland-cursor.so.0
+    libwayland-cursor.so.0.0.0
+    libwayland-egl.so
+    libwayland-egl.so.1
+    libwayland-egl.so.1.0
+    libwayland-server.so.0
+    libwayland-server.so.0.1.0
+    libwayland-starfish-client.so.1
+    libwayland-starfish-client.so.1.0
+    libwayland-starfish-client.so.1.0.0
+    libwayland-webos-client.so.1
+    libwayland-webos-client.so.1.0.0
+    libwayland-webos-server.so.1
+    libwayland-webos-server.so.1.0.0
+    libwebos_aescrypto.so.1
+    libwebos_aescrypto.so.1.0.0
+    libwebos_dtcphal.so.1
+    libwebos_dtcphal.so.1.0.0
+    mediadrm
+    mod_accesslog.so
+    nyx
+    ssl
+/usr/local/lib: (no matches or not readable)
+/usr/lib/gstreamer-1.0:
+    libgstaccurip.so
+    libgstadder.so
+    libgstadpcmdec.so
+    libgstadpcmenc.so
+    libgstaiff.so
+    libgstalpha.so
+    libgstalphacolor.so
+    libgstalsa.so
+    libgstapetag.so
+    libgstapp.so
+    libgstasf.so
+    libgstasfmux.so
+    libgstaudiobuffersplit.so
+    libgstaudioconvert.so
+    libgstaudiofx.so
+    libgstaudiofxbad.so
+    libgstaudiolatency.so
+    libgstaudiomixer.so
+    libgstaudiomixmatrix.so
+    libgstaudioparsers.so
+    libgstaudiorate.so
+    libgstaudioresample.so
+    libgstaudiotestsrc.so
+    libgstaudiovisualizers.so
+    libgstauparse.so
+    libgstautoconvert.so
+    libgstavi.so
+    libgstavibin.so
+    libgstbayer.so
+    libgstbbtsdecryptor.so
+    libgstbz2.so
+    libgstcamerabin.so
+    libgstcencdrm.so
+    libgstckdrm.so
+    libgstcoloreffects.so
+    libgstcompositor.so
+    libgstcooltracer.so
+    libgstcoreelements.so
+    libgstcoretracers.so
+    libgstcurl.so
+    libgstcutter.so
+    libgstdashdemux.so
+    libgstdashsink.so
+    libgstdebug.so
+    libgstdebugutilsbad.so
+    libgstdecproxy.so
+    libgstdeinterlace.so
+    libgstdolbystreamcombiner.so
+    libgstdrmfilesrc.so
+    libgstdtcpip.so
+    libgstdtmf.so
+    libgstdvbsuboverlay.so
+    libgstdvcombbin.so
+    libgstdvdlpcmdec.so
+    libgstdvdspu.so
+    libgstdvdsub.so
+    libgstdvo.so
+    libgstdvrdashdemux.so
+    libgstdvrdrm.so
+    libgstdvrisomp4.so
+    libgstdvrmpegtsdemux.so
+    libgstdynappsrc.so
+    libgsteffectv.so
+    libgstencoding.so
+    libgstequalizer.so
+    libgstfaceoverlay.so
+    libgstfakedec.so
+    libgstfestival.so
+    libgstfieldanalysis.so
+    libgstflac.so
+    libgstflv.so
+    libgstflxdec.so
+    libgstfreeverb.so
+    libgstfrei0r.so
+    libgstgaudieffects.so
+    libgstgdp.so
+    libgstgeometrictransform.so
+    libgstgio.so
+    libgstgoom.so
+    libgstgoom2k1.so
+    libgsthdmvlpcmparse.so
+    libgsthls.so
+    libgsthttpextbin.so
+    libgsticydemux.so
+    libgstid3demux.so
+    libgstid3tag.so
+    libgstimagefreeze.so
+    libgstinter.so
+    libgstinterlace.so
+    libgstinterleave.so
+    libgstisomp4.so
+    libgstisomp4_1_8.so
+    libgstivfparse.so
+    libgstivorbisdec.so
+    libgstivtc.so
+    libgstjp2kdecimator.so
+    libgstjpegformat.so
+    libgstlegacyrawparse.so
+    libgstlevel.so
+    libgstlibav.so
+    libgstmatroska.so
+    libgstmidi.so
+    libgstmpegpsdemux.so
+    libgstmpegpsmux.so
+    libgstmpegtsdemux.so
+    libgstmpegtsmux.so
+    libgstmpomux.so
+    libgstmultiappsrc.so
+    libgstmultifile.so
+    libgstmultipart.so
+    libgstmxf.so
+    libgstnavigationtest.so
+    libgstnetsim.so
+    libgstogg.so
+    libgstomx.so
+    libgstossaudio.so
+    libgstpbtypes.so
+    libgstpcapparse.so
+    libgstplayback.so
+    libgstpnm.so
+    libgstproxy.so
+    libgstpulseaudio.so
+    libgstrawparse.so
+    libgstrealmedia.so
+    libgstremovesilence.so
+    libgstreplaygain.so
+    libgstrfbsrc.so
+    libgstrtkalsa.so
+    libgstrtklpcmdec.so
+    libgstrtp.so
+    libgstrtpmanager.so
+    libgstrtponvif.so
+    libgstrtsp.so
+    libgstsdpelem.so
+    libgstsegmentclip.so
+    libgstshapewipe.so
+    libgstshm.so
+    libgstsiren.so
+    libgstsmooth.so
+    libgstsmoothstreaming.so
+    libgstsmpte.so
+    libgstsoup.so
+    libgstspectrum.so
+    libgstspeed.so
+    libgstspeex.so
+    libgstsplitappsink.so
+    libgststereo.so
+    libgstsubenc.so
+    libgstsubparse.so
+    libgstsvp.so
+    libgsttaglib.so
+    libgsttcp.so
+    libgsttextbin.so
+    libgsttimecode.so
+    libgsttsinkbin.so
+    libgsttypefindfunctions.so
+    libgstudp.so
+    libgstvideobox.so
+    libgstvideoconvert.so
+    libgstvideocrop.so
+    libgstvideofilter.so
+    libgstvideofiltersbad.so
+    libgstvideoframe_audiolevel.so
+    libgstvideomixer.so
+    libgstvideoparsersbad.so
+    libgstvideorate.so
+    libgstvideoscale.so
+    libgstvideosignal.so
+    libgstvideotestsrc.so
+    libgstvmnc.so
+    libgstvolume.so
+    libgstvorbis.so
+    libgstwavenc.so
+    libgstwavparse.so
+    libgstxingmux.so
+    libgsty4mdec.so
+    libgsty4menc.so
+    libgstyadif.so
+/usr/lib/gstreamer-0.10: (no matches or not readable)
+
+== paths ==
+/usr/palm/applications       absent
+/media/developer             exists
+/media/developer/apps        exists
+/var/luna                    exists
+/mnt/lg                      exists
+/dev/dri                     exists
+/dev/fb0                     absent
+/run/user                    absent
+/usr/share/fonts             exists
+/usr/share/fonts/truetype    absent
+/media/developer             WRITABLE
+/var/palm                    not writable
+/tmp                         WRITABLE
+/var/tmp                     WRITABLE
+.                            WRITABLE
+
+== device nodes ==
+/dev entries matching ["dri", "fb", "video", "vdec", "vpu", "gpu", "mali", "kgsl", "galcore", "ion", "tee", "snd", "input"]: 14
+    /dev/dolbyvisionEDR0
+    /dev/dri
+    /dev/fb
+    /dev/input
+    /dev/mali0
+    /dev/rtkvdec
+    /dev/snd
+    /dev/tee0
+    /dev/teepriv0
+    /dev/uinput
+    /dev/vdec
+    /dev/video
+    /dev/video0
+    /dev/video1
+
+== fonts ==
+74 font files found
+    /usr/share/fonts/AnjaliOldLipi.ttf
+    /usr/share/fonts/DroidEmoji.ttf
+    /usr/share/fonts/DroidKufi-Regular.ttf
+    /usr/share/fonts/DroidNaskh-Regular.ttf
+    /usr/share/fonts/DroidSans.ttf
+    /usr/share/fonts/DroidSansArmenian.ttf
+    /usr/share/fonts/DroidSansFallback.ttf
+    /usr/share/fonts/DroidSansGeorgian.ttf
+    /usr/share/fonts/DroidSansMono.ttf
+    /usr/share/fonts/DroidSansThai-Regular.ttf
+    /usr/share/fonts/DroidSerif-Regular.ttf
+    /usr/share/fonts/DroidSerifThai-Regular.ttf
+    /usr/share/fonts/GP3_LG_Display.ttf
+    /usr/share/fonts/GP3_LG_Display_HK.ttf
+    /usr/share/fonts/LG_Big5HK_V.ttf
+    /usr/share/fonts/LG_Display-Light.ttf
+    /usr/share/fonts/LG_Display-Regular.ttf
+    /usr/share/fonts/LG_Display_Amharic.ttf
+    /usr/share/fonts/LG_Display_Bengali.ttf
+    /usr/share/fonts/LG_Display_Devanagari.ttf
+    /usr/share/fonts/LG_Display_Dingbat.ttf
+    /usr/share/fonts/LG_Display_GP3_JP.ttf
+    /usr/share/fonts/LG_Display_Gujarati.ttf
+    /usr/share/fonts/LG_Display_Gurmukhi.ttf
+    /usr/share/fonts/LG_Display_HK-Light.ttf
+    /usr/share/fonts/LG_Display_HK-Regular.ttf
+    /usr/share/fonts/LG_Display_IN.ttf
+    /usr/share/fonts/LG_Display_JP.ttf
+    /usr/share/fonts/LG_Display_JP_Bold.ttf
+    /usr/share/fonts/LG_Display_JP_Gothic.ttf
+    /usr/share/fonts/LG_Display_Kannada.ttf
+    /usr/share/fonts/LG_Display_ML.ttf
+    /usr/share/fonts/LG_Display_Oriya.ttf
+    /usr/share/fonts/LG_Display_Tamil.ttf
+    /usr/share/fonts/LG_Display_Telugu.ttf
+    /usr/share/fonts/LG_Display_Urdu.ttf
+    /usr/share/fonts/LG_SlimNumber-Light.ttf
+    /usr/share/fonts/Lohit-Bengali.ttf
+    /usr/share/fonts/Lohit-Gujarati.ttf
+    /usr/share/fonts/Lohit-Malayalam.ttf
+    /usr/share/fonts/Lohit-Punjabi.ttf
+    /usr/share/fonts/Lohit-Tamil.ttf
+    /usr/share/fonts/Miso-Bold.ttf
+    /usr/share/fonts/Miso-Light.ttf
+    /usr/share/fonts/Miso-Regular.ttf
+    /usr/share/fonts/Moonstone.ttf
+    /usr/share/fonts/MuseoSans-Black.ttf
+    /usr/share/fonts/MuseoSans-BlackItalic.ttf
+    /usr/share/fonts/MuseoSans-Bold.ttf
+    /usr/share/fonts/MuseoSans-BoldItalic.ttf
+    /usr/share/fonts/MuseoSans-Light.ttf
+    /usr/share/fonts/MuseoSans-Medium.ttf
+    /usr/share/fonts/MuseoSans-MediumItalic.ttf
+    /usr/share/fonts/MuseoSans-Thin.ttf
+    /usr/share/fonts/NanumGothic-Bold.ttf
+    /usr/share/fonts/NotoColorEmojiSubset.ttf
+    /usr/share/fonts/NotoEmoji-Regular.ttf
+    /usr/share/fonts/NotoSansKhmer-Regular.ttf
+    /usr/share/fonts/NotoSansLao-Regular.ttf
+    /usr/share/fonts/NotoSansMyanmar-Regular.ttf
+    /usr/share/fonts/NotoSansSinhala-Regular.ttf
+    /usr/share/fonts/Sandstone_Icons.ttf
+    /usr/share/fonts/TTFont_TTX.ttf
+    /usr/share/fonts/Tinos-Regular.ttf
+    /usr/share/fonts/font0_default.ttf
+    /usr/share/fonts/font1_courier.ttf
+    /usr/share/fonts/font2_timesnewroman.ttf
+    /usr/share/fonts/font3_helvetica.ttf
+    /usr/share/fonts/font4_arial.ttf
+    /usr/share/fonts/font5_casual.ttf
+    /usr/share/fonts/font6_cursive.ttf
+    /usr/share/fonts/font7_smallcapital.ttf
+    /usr/share/fonts/koreanitvsanserifd.ttf
+    /usr/share/fonts/tt7268m_804.ttf
+
+== end of report ==
+root@LGwebOSTV:~# 
