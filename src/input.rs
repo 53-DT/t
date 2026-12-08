@@ -75,7 +75,22 @@ const SC_AC_BACK: i32 = 270;
 /// pass it through as a raw scancode or keycode, so accept it in both places.
 const WEBOS_BACK: i32 = 461;
 
+/// LG webOS 4.10 circular-pad codes observed on the 43UM7600PTA through SDL 2.0.5.
+/// The remote's four directions arrive as these key symbols (the SDL scancode is
+/// not useful for these events on this TV).
+const LG_REMOTE_UP: i32 = 'Q' as i32;
+const LG_REMOTE_DOWN: i32 = 'R' as i32;
+const LG_REMOTE_LEFT: i32 = 'O' as i32;
+const LG_REMOTE_RIGHT: i32 = 'P' as i32;
+
 pub fn map_key(scancode: i32, keycode: i32) -> Key {
+    // LG 43UM7600PTA / webOS 4.10: use the observed key symbols before the
+    // standard SDL keyboard mappings. The remote events report scancode 1/0.
+    if keycode == LG_REMOTE_UP { return Key::Up; }
+    if keycode == LG_REMOTE_DOWN { return Key::Down; }
+    if keycode == LG_REMOTE_LEFT { return Key::Left; }
+    if keycode == LG_REMOTE_RIGHT { return Key::Right; }
+
     if keycode == SDLK_UP || scancode == SC_UP {
         return Key::Up;
     }
@@ -136,6 +151,19 @@ mod tests {
         assert_eq!(map_key(SC_DOWN, 0), Key::Down);
         assert_eq!(map_key(SC_LEFT, 0), Key::Left);
         assert_eq!(map_key(SC_RIGHT, 0), Key::Right);
+    }
+
+    #[test]
+    fn lg_webos_410_remote_dpad_symbols() {
+        assert_eq!(map_key(1, 'Q' as i32), Key::Up);
+        assert_eq!(map_key(1, 'R' as i32), Key::Down);
+        assert_eq!(map_key(1, 'O' as i32), Key::Left);
+        assert_eq!(map_key(1, 'P' as i32), Key::Right);
+        // SDL key-up on this platform reports scancode 0; key symbol remains authoritative.
+        assert_eq!(map_key(0, 'Q' as i32), Key::Up);
+        assert_eq!(map_key(0, 'R' as i32), Key::Down);
+        assert_eq!(map_key(0, 'O' as i32), Key::Left);
+        assert_eq!(map_key(0, 'P' as i32), Key::Right);
     }
 
     #[test]
