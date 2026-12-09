@@ -849,6 +849,11 @@ mod tests {
         assert_eq!(b.mode, ViewMode::Grid);
         assert_eq!(b.selected_name().as_deref(), Some("IMG_0007.jpg"));
         let before = b.sel;
+        // The view toggle keeps toolbar focus. First Down returns focus to the
+        // content area; the next Down moves one grid row.
+        press(&mut b, Key::Down);
+        assert_eq!(b.toolbar_focus(), None);
+        assert_eq!(b.sel, before);
         press(&mut b, Key::Down);
         assert_eq!(b.sel, before + GRID_COLS);
         press(&mut b, Key::Right);
