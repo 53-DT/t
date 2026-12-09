@@ -1,0 +1,105 @@
+root@LGwebOSTV:~# LOG="/media/developer/netfiles-stage2.log"
+root@LGwebOSTV:~# 
+root@LGwebOSTV:~# echo "========== STAGE 2.1 LOG =========="
+========== STAGE 2.1 LOG ==========
+root@LGwebOSTV:~# ls -l "$LOG"
+-rw-r--r--    1 6444     5000          7976 Dec  8 10:06 /media/developer/netfiles-stage2.log
+root@LGwebOSTV:~# echo "========== LOG CONTENT =========="
+========== LOG CONTENT ==========
+root@LGwebOSTV:~# cat "$LOG"
+[    0.000] NetFiles Native 0.2.1 starting (Stage 2 UI)
+[    0.000] log file: Some("/media/developer/netfiles-stage2.log")
+[    0.000] argv: ["/media/developer/apps/usr/palm/applications/com.netfiles.native/netfiles-native", "{\"@system_native_app\":true,\"nid\":\"com.netfiles.native\"}"]
+[    0.001] env SDL_VIDEODRIVER=Some("wayland")
+[    0.001] env XDG_RUNTIME_DIR=Some("/tmp/xdg")
+[    0.001] env WAYLAND_DISPLAY=None
+[    0.001] env EGL_PLATFORM=None
+[    0.001] env LD_LIBRARY_PATH=Some("/mnt/bsppart/bsp/lib:/mnt/bsppart/bsp/usr/lib:/mnt/license/usr/lib:/usr/lib:/media/developer/apps/usr/palm/applications/com.netfiles.native/lib")
+[    0.001] env HOME=Some("/media/developer/apps/usr/palm/applications/com.netfiles.native")
+[    0.003] SDL2 2.0.5 loaded; compiled-in video drivers: ["wayland"]
+[    0.119] SDL_Init(VIDEO) ok, driver in use: wayland
+[    0.119] trying window: fullscreen-desktop with alpha=8
+[    0.133]   window + GLES2 context created: fullscreen-desktop (alpha bits requested: 8)
+[    0.133] SDL_GL_SetSwapInterval(1) -> 0 (vsync)
+[    0.134] SysInfo { sdl_version: "2.0.5", sdl_video_driver: "wayland", compiled_drivers: "wayland", window_size: (1920, 1080), drawable_size: (1920, 1080), display_mode: "1920x1080 @ 0 Hz", gl_version: "OpenGL ES 3.2 v1.r11p0-01rel0.7a60bbceb2dace9718672453ac766fda", gl_renderer: "Mali-TDVX", gl_vendor: "ARM", glsl_version: "OpenGL ES GLSL ES 3.20", window_mode: "fullscreen-desktop (alpha bits requested: 8)", vsync: "on" }
+[    0.134] GL extensions: GL_ARM_rgba8 GL_ARM_mali_shader_binary GL_OES_depth24 GL_OES_depth_texture GL_OES_depth_texture_cube_map GL_OES_packed_depth_stencil GL_OES_rgb8_rgba8 GL_EXT_read_format_bgra GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_standard_derivatives GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_EGL_image_external_essl3 GL_OES_EGL_sync GL_OES_texture_npot GL_OES_vertex_half_float GL_OES_required_internalformat GL_OES_vertex_array_object GL_OES_mapbuffer GL_EXT_texture_format_BGRA8888 GL_EXT_texture_rg GL_EXT_texture_type_2_10_10_10_REV GL_OES_fbo_render_mipmap GL_OES_element_index_uint GL_EXT_shadow_samplers GL_OES_texture_compression_astc GL_KHR_texture_compression_astc_ldr GL_KHR_texture_compression_astc_hdr GL_KHR_texture_compression_astc_sliced_3d GL_EXT_texture_compression_astc_decode_mode GL_KHR_debug GL_EXT_occlusion_query_boolean GL_EXT_disjoint_timer_query GL_EXT_blend_minmax GL_EXT_discard_framebuffer GL_OES_get_program_binary GL_OES_texture_3D GL_EXT_texture_storage GL_EXT_multisampled_render_to_texture GL_OES_surfaceless_context GL_OES_texture_stencil8 GL_EXT_shader_pixel_local_storage GL_ARM_shader_framebuffer_fetch GL_ARM_shader_framebuffer_fetch_depth_stencil GL_ARM_mali_program_binary GL_EXT_sRGB GL_EXT_sRGB_write_control GL_EXT_texture_sRGB_decode GL_EXT_texture_sRGB_R8 GL_EXT_texture_sRGB_RG8 GL_KHR_blend_equation_advanced GL_KHR_blend_equation_advanced_coherent GL_OES_texture_storage_multisample_2d_array GL_OES_shader_image_atomic GL_EXT_robustness GL_EXT_draw_buffers_indexed GL_OES_draw_buffers_indexed GL_EXT_texture_border_clamp GL_OES_texture_border_clamp GL_EXT_texture_cube_map_array GL_OES_texture_cube_map_array GL_OES_sample_variables GL_OES_sample_shading GL_OES_shader_multisample_interpolation GL_EXT_shader_io_blocks GL_OES_shader_io_blocks GL_EXT_tessellation_shader GL_OES_tessellation_shader GL_EXT_primitive_bounding_box GL_OES_primitive_bounding_box GL_EXT_geometry_shader GL_OES_geometry_shader GL_ANDROID_extension_pack_es31a GL_EXT_gpu_shader5 GL_OES_gpu_shader5 GL_EXT_texture_buffer GL_OES_texture_buffer GL_EXT_copy_image GL_OES_copy_image GL_EXT_shader_non_constant_global_initializers GL_EXT_color_buffer_half_float GL_EXT_color_buffer_float GL_EXT_YUV_target GL_OVR_multiview GL_OVR_multiview2 GL_OVR_multiview_multisampled_render_to_texture GL_KHR_robustness GL_KHR_robust_buffer_access_behavior GL_EXT_draw_elements_base_vertex GL_OES_draw_elements_base_vertex GL_EXT_buffer_storage 
+[    0.202] entering render loop
+[    0.202] WINDOW SIZE_CHANGED 1920 1080
+[    0.202] WINDOW SHOWN 0 0
+[    0.202] drawable size 1920x1080
+[    0.507] WINDOW FOCUS_GAINED 0 0
+[    1.222] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Right
+[    1.340] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Right
+[    1.739] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Left
+[    1.923] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Left
+[    2.423] KEY down sc=1 sym=0x52 name='R' mod=0x52 -> Up
+[    2.523] KEY up sc=0 sym=0x52 name='R' mod=0x52 -> Up
+[    2.873] KEY down sc=1 sym=0x51 name='Q' mod=0x51 -> Down
+[    3.022] KEY up sc=0 sym=0x51 name='Q' mod=0x51 -> Down
+[    3.273] KEY down sc=1 sym=0x28 name='(' mod=0xd -> OK
+[    3.423] KEY up sc=0 sym=0x28 name='(' mod=0xd -> OK
+[    6.656] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Left
+[    6.806] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Left
+[    7.422] WINDOW SIZE_CHANGED 1920 1080
+[    7.422] WINDOW MINIMIZED 0 0
+[    7.422] window hidden/minimised: pausing rendering
+[    7.422] WINDOW FOCUS_LOST 0 0
+[   10.528] WINDOW SIZE_CHANGED 1920 1080
+[   10.528] WINDOW RESTORED 0 0
+[   10.529] window visible again: resuming rendering
+[   10.531] alive: frame 425 fps 4.1
+[   10.988] WINDOW FOCUS_GAINED 0 0
+[   11.122] KEY down sc=1 sym=0x1e4 name='Ǥ' mod=0x0 -> (unmapped)
+[   11.122] WINDOW ENTER 0 0
+[   11.122] MOUSE wheel 0,-1
+[   11.173] MOUSE wheel 0,-1
+[   11.789] MOUSE wheel 0,1
+[   11.939] MOUSE wheel 0,1
+[   12.556] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Left
+[   12.656] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Left
+[   12.972] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Right
+[   13.122] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Right
+[   13.489] MOUSE button 1 down at 687,731 -> OK
+[   13.639] MOUSE button 1 up at 1914,843 -> OK
+[   14.623] KEY down sc=1 sym=0x51 name='Q' mod=0x51 -> Down
+[   14.723] KEY up sc=0 sym=0x51 name='Q' mod=0x51 -> Down
+[   15.139] KEY down sc=1 sym=0x51 name='Q' mod=0x51 -> Down
+[   15.289] KEY up sc=0 sym=0x51 name='Q' mod=0x51 -> Down
+[   15.655] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Left
+[   15.806] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Left
+[   16.323] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Right
+[   16.389] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Right
+[   16.739] KEY down sc=1 sym=0x51 name='Q' mod=0x51 -> Down
+[   16.889] KEY up sc=0 sym=0x51 name='Q' mod=0x51 -> Down
+[   17.239] KEY down sc=1 sym=0x52 name='R' mod=0x52 -> Up
+[   17.389] KEY up sc=0 sym=0x52 name='R' mod=0x52 -> Up
+[   18.373] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Left
+[   18.472] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Left
+[   18.940] KEY down sc=1 sym=0x52 name='R' mod=0x52 -> Up
+[   19.056] KEY up sc=0 sym=0x52 name='R' mod=0x52 -> Up
+[   19.398] KEY down sc=1 sym=0x4f name='O' mod=0x4f -> Right
+[   19.489] KEY up sc=0 sym=0x4f name='O' mod=0x4f -> Right
+[   19.873] KEY down sc=1 sym=0x51 name='Q' mod=0x51 -> Down
+[   20.073] KEY up sc=0 sym=0x51 name='Q' mod=0x51 -> Down
+[   20.489] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Left
+[   20.556] alive: frame 1024 fps 60.0
+[   20.639] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Left
+[   21.389] KEY down sc=1 sym=0x52 name='R' mod=0x52 -> Up
+[   21.623] KEY up sc=0 sym=0x52 name='R' mod=0x52 -> Up
+[   22.322] KEY down sc=1 sym=0x51 name='Q' mod=0x51 -> Down
+[   22.490] KEY up sc=0 sym=0x51 name='Q' mod=0x51 -> Down
+[   22.872] KEY down sc=1 sym=0x52 name='R' mod=0x52 -> Up
+[   22.973] KEY up sc=0 sym=0x52 name='R' mod=0x52 -> Up
+[   23.623] KEY down sc=1 sym=0x50 name='P' mod=0x50 -> Left
+[   23.723] KEY up sc=0 sym=0x50 name='P' mod=0x50 -> Left
+[   25.639] MOUSE button 1 down at 1914,0 -> OK
+[   25.789] MOUSE button 1 up at 1914,0 -> OK
+[   26.173] MOUSE button 1 down at 1914,0 -> OK
+[   26.322] MOUSE button 1 up at 1914,439 -> OK
+[   30.572] alive: frame 1625 fps 60.0
+[   40.573] alive: frame 2225 fps 60.0
+[   50.589] alive: frame 2826 fps 60.0
+[   60.606] alive: frame 3427 fps 60.0
+root@LGwebOSTV:~# echo "========== END OF LOG =========="
+========== END OF LOG ==========
+root@LGwebOSTV:~# 

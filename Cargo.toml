@@ -1,0 +1,24 @@
+[package]
+name = "netfiles-native"
+version = "0.3.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Native Rust/SDL2/OpenGL ES 2.0 rewrite of the NetFiles network file manager for LG webOS 4.x TVs"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "netfiles-native"
+path = "src/main.rs"
+
+# Stages 1-2 have no third-party dependencies on purpose (see HANDOFF/ARCHITECTURE.md,
+# decision D-02). Every dependency added later must be pinned to an exact version and
+# checked for armv7 + glibc 2.17 compatibility first.
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

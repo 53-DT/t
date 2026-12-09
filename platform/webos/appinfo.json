@@ -1,0 +1,13 @@
+{
+  "id": "com.netfiles.native",
+  "version": "@VERSION@",
+  "vendor": "NetFiles",
+  "type": "native",
+  "main": "netfiles-native",
+  "title": "NetFiles Native",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#0e1116",
+  "iconColor": "#3fb6a8",
+  "resolution": "1920x1080"
+}
